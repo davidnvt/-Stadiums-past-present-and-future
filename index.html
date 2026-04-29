@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>IELTS Reading: Stadiums past, present and future | Nguyễn Văn Thắng</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --bg-body: #f0f4fa;
+            --text-primary: #1a2c3e;
+            --accent: #2c6e5c;
+            --accent-light: #e0f0ea;
+            --border-light: #e9edf2;
+            --quiz-bg: #ffffff;
+            --card-shadow: 0 8px 20px rgba(0,0,0,0.04);
+            --b1-color: #e6b422;
+            --b2-color: #2c9c6e;
+            --c1-color: #d45c8c;
+            --c2-color: #9b59b6;
+        }
+        body { font-family: 'Inter', sans-serif; background: #eef2f9; height: 100vh; overflow: hidden; font-size: 0.8rem; color: #1e2f3c; }
+        .dashboard { display: flex; height: 100%; width: 100%; }
+        .reading-section { width: 50%; background: #fff; overflow-y: auto; padding: 1.6rem 1.8rem; border-right: 1px solid var(--border-light); box-shadow: 2px 0 12px rgba(0,0,0,0.02); }
+        .quiz-section { width: 50%; background: #f8fafd; overflow-y: auto; padding: 1.6rem 1.5rem; }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #e9ecef; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb { background: #b9c4cf; border-radius: 10px; }
+        h1 { font-family: 'Merriweather', serif; font-size: 1.5rem; font-weight: 700; background: linear-gradient(135deg, #1f3b4c, #2c5a6e); background-clip: text; -webkit-background-clip: text; color: transparent; margin-bottom: 0.4rem; letter-spacing: -0.2px; }
+        .brand-link { display: inline-flex; align-items: center; gap: 8px; background: #f1f5f9; padding: 5px 14px; border-radius: 60px; font-weight: 500; font-size: 0.7rem; color: #1e5f7a; text-decoration: none; transition: 0.2s; margin-bottom: 1rem; }
+        .brand-group { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; margin: 0.3rem 0 0.8rem; }
+        .badge-passage { background: #eef2fa; padding: 5px 12px; border-radius: 60px; font-size: 0.65rem; font-weight: 500; color: #2c5a6e; }
+        p { font-family: 'Merriweather', serif; font-size: 0.75rem; line-height: 1.65; margin-bottom: 0.9rem; text-align: justify; }
+        .section-letter { font-weight: 800; font-family: 'Inter', sans-serif; color: #2c6e5c; background: #eaf8f2; display: inline-block; padding: 2px 8px; border-radius: 20px; font-size: 0.7rem; margin-right: 8px; }
+        
+        .legend { display: flex; justify-content: center; gap: 1rem; margin: 0 0 1.2rem 0; background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(12px); padding: 0.4rem 0.8rem; border-radius: 60px; z-index: 20; width: fit-content; }
+        .dot { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; font-size: 0.65rem; padding: 3px 10px; border-radius: 40px; background: white; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+        .dot span { width: 10px; height: 10px; border-radius: 20px; display: inline-block; }
+        .v { cursor: pointer; position: relative; display: inline-block; font-weight: 600; border-radius: 10px; padding: 0 2px; transition: background 0.1s; font-size: inherit; }
+        .v.b1 { background: rgba(230, 180, 34, 0.12); border-bottom: 1.5px solid var(--b1-color); }
+        .v.b2 { background: rgba(44, 156, 110, 0.1); border-bottom: 1.5px solid var(--b2-color); }
+        .v.c1 { background: rgba(212, 92, 140, 0.1); border-bottom: 1.5px solid var(--c1-color); }
+        .v.c2 { background: rgba(155, 89, 182, 0.1); border-bottom: 1.5px solid var(--c2-color); }
+        .dynamic-tooltip { position: fixed; z-index: 10000; background: #1e2f3c; color: #f0f3f8; border-radius: 20px; padding: 12px 16px; width: 300px; max-width: 85vw; font-size: 0.75rem; line-height: 1.45; box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3); pointer-events: none; font-family: 'Inter', sans-serif; backdrop-filter: blur(4px); border: 1px solid rgba(255,255,255,0.1); }
+        .dynamic-tooltip b { color: #f7d44a; display: block; margin-bottom: 5px; font-size: 0.85rem; }
+        .dynamic-tooltip i { font-size: 0.65rem; color: #bfd7e5; display: inline-block; margin-bottom: 6px; }
+        .dynamic-tooltip .synonym { margin-top: 6px; border-top: 1px solid rgba(255,255,255,0.2); padding-top: 5px; color: #b9e6c9; font-size: 0.7rem; }
+        .vocab-table { width: 100%; border-collapse: collapse; margin: 2rem 0 0.5rem; background: white; border-radius: 24px; overflow: hidden; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06); font-size: 0.7rem; }
+        .vocab-table th { background: linear-gradient(135deg, #1f3e48 0%, #2c5a6e 100%); color: white; padding: 10px 8px; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+        .vocab-table td { padding: 8px 8px; border-bottom: 1px solid #eef2f8; vertical-align: top; }
+        .vocab-table tr:hover td { background: #f8fbfe; }
+        .word-cell { font-weight: 700; }
+        .level-badge { display: inline-block; padding: 2px 6px; border-radius: 20px; font-size: 0.6rem; font-weight: 600; margin-left: 6px; color: white; }
+
+        .quiz-card { background: var(--quiz-bg); border-radius: 22px; margin-bottom: 24px; padding: 1.1rem 1.3rem; box-shadow: var(--card-shadow); border: 1px solid #eef2f8; }
+        .section-title { font-weight: 700; font-size: 0.9rem; margin-bottom: 0.8rem; color: #1f3e48; border-left: 4px solid var(--accent); padding-left: 10px; }
+        .matching-table { width: 100%; border-collapse: collapse; margin: 0.8rem 0; font-size: 0.7rem; }
+        .matching-table th, .matching-table td { border: 1px solid #e2e9f0; padding: 8px 4px; text-align: center; vertical-align: middle; }
+        .matching-table th:first-child, .matching-table td:first-child { text-align: left; background: #fefaf0; font-weight: 600; }
+        .matching-table th { background: #f1f5f9; font-weight: 700; font-size: 0.7rem; }
+        .radio-cell input { width: 16px; height: 16px; cursor: pointer; accent-color: var(--accent); margin: 0; }
+        .summary-input { display: inline-block; width: 110px; margin: 0 5px; vertical-align: middle; }
+        .summary-input input { width: 100%; padding: 5px 8px; font-size: 0.7rem; border-radius: 40px; border: 1.5px solid #d0dae5; text-align: center; background: white; font-weight: 500; }
+        .btn-submit { background: var(--accent); color: white; border: none; padding: 10px 18px; border-radius: 44px; font-weight: 700; font-size: 0.75rem; cursor: pointer; width: 100%; transition: 0.2s; margin-top: 12px; box-shadow: 0 2px 6px rgba(44,156,110,0.2); }
+        .btn-submit:hover { background: #1e5a48; transform: scale(0.98); }
+        .score-area { background: linear-gradient(105deg, #1f3e48, #17323b); border-radius: 40px; padding: 10px 18px; margin-bottom: 22px; display: flex; justify-content: space-between; align-items: center; color: white; font-weight: 600; font-size: 0.8rem; }
+        .reset-quiz { background: rgba(255,255,245,0.2); border: none; color: white; border-radius: 40px; padding: 5px 14px; cursor: pointer; font-size: 0.7rem; transition: 0.2s; }
+        .reset-quiz:hover { background: rgba(255,255,245,0.35); }
+        .explanation-box { background: #eef2f9; border-radius: 16px; padding: 10px 14px; font-size: 0.7rem; margin-top: 10px; border-left: 4px solid var(--accent); display: none; line-height: 1.45; }
+        .explanation-box.show { display: block; }
+        .word-detail { background: #fff2df; border-radius: 12px; padding: 5px 10px; margin-top: 6px; font-size: 0.65rem; }
+        .multi-group { display: flex; flex-direction: column; gap: 12px; margin: 12px 0 8px; }
+        .multi-option { display: flex; align-items: flex-start; gap: 12px; background: #f9fbfe; padding: 10px 14px; border-radius: 20px; border: 1px solid #e2e9f0; font-size: 0.75rem; line-height: 1.4; }
+        .multi-option input { width: 18px; height: 18px; margin-top: 2px; cursor: pointer; accent-color: var(--accent); flex-shrink: 0; }
+        .multi-option label { font-weight: 500; color: #1e2f3c; cursor: pointer; }
+        .selection-counter { font-size: 0.65rem; color: #2c7da0; margin-top: 8px; text-align: right; font-weight: 500; }
+        .summary-heading { font-weight: 700; margin-bottom: 10px; font-size: 0.75rem; text-align: center; color: #1f3e48; }
+        .instruction-box { background: #f0f4fa; padding: 10px 14px; border-radius: 18px; margin-bottom: 14px; font-size: 0.7rem; line-height: 1.5; }
+        hr { margin: 14px 0; border-color: #e2e9f0; }
+        @media (max-width: 950px) { body { overflow: auto; height: auto; } .dashboard { flex-direction: column; } .reading-section, .quiz-section { width: 100%; height: auto; border-right: none; } }
+    </style>
+</head>
+<body>
+<div class="dashboard">
+    <div class="reading-section">
+        <div>
+            <h1><i class="fas fa-landmark"></i> Stadiums: past, present and future<br><span style="font-size:0.85rem; font-style:italic;">Adaptive architecture through the ages</span></h1>
+            <div class="brand-group">
+                <a href="https://www.facebook.com/nvtielts/" class="brand-link" target="_blank"><i class="fab fa-facebook"></i> Nguyễn Văn Thắng - IELTS Reading</a>
+                <span class="badge-passage"><i class="fas fa-paragraph"></i> 7 sections (A–G)</span>
+            </div>
+        </div>
+        
+        <div class="legend">
+            <div class="dot"><span style="background: var(--b1-color);"></span> B1 (Intermediate)</div>
+            <div class="dot"><span style="background: var(--b2-color);"></span> B2 (Upper-Int)</div>
+            <div class="dot"><span style="background: var(--c1-color);"></span> C1 (Advanced)</div>
+            <div class="dot"><span style="background: var(--c2-color);"></span> C2 (Proficient)</div>
+        </div>
+
+        <!-- READING PASSAGE with ALL requested highlights (including detect, ideal, canopies, fitting photovoltaic panels, annually, proof, in terms of) -->
+        <p><strong class="section-letter">A</strong> Stadiums are among the oldest forms of urban <span class="v b2" data-word="architecture">architecture</span>: <span class="v b2" data-word="vast">vast</span> stadiums where the public could watch sporting events were at the centre of western city life as far back as the ancient Greek and Roman Empires, well before the <span class="v b2" data-word="construction">construction</span> of the great <span class="v b2" data-word="medieval">medieval</span> <span class="v b1" data-word="cathedrals">cathedrals</span> and the grand 19th- and 20th-century railway stations which <span class="v b2" data-word="dominate">dominated</span> urban skylines in later eras. Today, however, stadiums are <span class="v b2" data-word="regard">regarded</span> with growing <span class="v c1" data-word="scepticism">scepticism</span>. <span class="v b2" data-word="construction">Construction</span> costs can <span class="v b2" data-word="soar">soar</span> above £1 billion, and stadiums finished for major events such as the Olympic Games or the FIFA World Cup have notably <span class="v b2" data-word="fallen into">fallen into</span> disuse and disrepair. But this need not be the case. History shows that stadiums can drive urban development and <span class="v b2" data-word="adapt to">adapt to</span> the culture of every age. Even today, <span class="v b2" data-word="architects">architects</span> and planners are finding new ways to adapt the <span class="v c1" data-word="mono-functional">mono-functional</span> sports arenas which became <span class="v c1" data-word="emblematic">emblematic</span> of modernisation during the 20th century.</p>
+
+        <p><strong class="section-letter">B</strong> The <span class="v b2" data-word="amphitheatre">amphitheatre</span> of Arles in southwest France, with a <span class="v b2" data-word="capacity">capacity</span> of 25,000 <span class="v b2" data-word="spectator">spectators</span>, is perhaps the best example of just how <span class="v b2" data-word="versatile">versatile</span> stadiums can be. Built by the Romans in 90 AD, it became a <span class="v b2" data-word="fortress">fortress</span> with four <span class="v b1" data-word="towers">towers</span> after the fifth century, and was then <span class="v b2" data-word="transformed">transformed</span> into a village containing more than 200 houses. With the growing interest in conservation during the 19th century, it was <span class="v b2" data-word="converted">converted</span> back into an <span class="v b2" data-word="arena">arena</span> for the <span class="v b2" data-word="staging">staging</span> of <span class="v b2" data-word="bullfights">bullfights</span>, thereby returning the structure to its original use as a <span class="v b2" data-word="venue">venue</span> for public <span class="v b2" data-word="spectacles">spectacles</span>. Another example is the <span class="v c1" data-word="imposing">imposing</span> arena of Verona in northern Italy, with space for 30,000 spectators, which was built 60 years before the Arles amphitheatre and 40 years before Rome's famous Colosseum. It has <span class="v b2" data-word="endured">endured</span> the centuries and is currently considered one of the world's <span class="v b2" data-word="prime sites">prime sites</span> for opera, thanks to its <span class="v b2" data-word="outstanding">outstanding</span> <span class="v b2" data-word="acoustics">acoustics</span>.</p>
+
+        <p><strong class="section-letter">C</strong> The area in the centre of the Italian town of Lucca, known as the Piazza dell'Anfiteatro, is yet another impressive example of an amphitheatre becoming <span class="v b2" data-word="absorbed">absorbed</span> into the <span class="v b2" data-word="fabric">fabric</span> of the city. The site <span class="v b2" data-word="evolved">evolved</span> in a similar way to Arles and was progressively filled with buildings from the Middle Ages until the 19th century, variously used as houses, <span class="v b2" data-word="a salt depot">a salt depot</span> and a prison. But rather than <span class="v b2" data-word="reverting to">reverting to</span> an <span class="v b2" data-word="arena">arena</span>, it became a market square, designed by Romanticist architect Lorenzo Nottolini. Today, the <span class="v b2" data-word="ruins">ruins</span> of the amphitheatre remain <span class="v c1" data-word="embedded">embedded</span> in the various shops and <span class="v b2" data-word="residences">residences</span> surrounding the <span class="v b1" data-word="public square">public square</span>.</p>
+
+        <p><strong class="section-letter">D</strong> There are many similarities between modern stadiums and the ancient amphitheatres <span class="v b2" data-word="intended">intended</span> for games. But some of the <span class="v b2" data-word="flexibility">flexibility</span> was lost at the beginning of the 20th century, as stadiums were developed using new products such as <span class="v b1" data-word="steel">steel</span> and <span class="v b2" data-word="reinforced concrete">reinforced concrete</span>, and made use of bright lights for night-time matches. Many such stadiums are <span class="v b2" data-word="situated in">situated in</span> suburban areas, designed for sporting use only and surrounded by parking lots. These factors mean that they may not be as <span class="v b2" data-word="accessible to">accessible to</span> the general public, require more energy to run and contribute to urban heat.</p>
+
+        <p><strong class="section-letter">E</strong> But many of today's most <span class="v c1" data-word="innovative">innovative</span> <span class="v b2" data-word="architects">architects</span> see scope for the stadium to help improve the city. Among the current <span class="v b2" data-word="strategy">strategies</span>, two seem to be having particular success: the stadium as <span class="v b2" data-word="an urban hub">an urban hub</span>, and as <span class="v b2" data-word="a power plant">a power plant</span>. There's a growing trend for stadiums to be equipped with public spaces and services that serve a function beyond sport, such as hotels, retail outlets, conference centres, restaurants and bars, children's playgrounds and green space. Creating mixed-use developments such as this <span class="v b2" data-word="reinforce">reinforces</span> compactness and multi-functionality, making more efficient use of land and helping to regenerate urban spaces. This opens the space up to families and a wider cross-section of society, instead of <span class="v c1" data-word="catering only to">catering only to</span> sportspeople and supporters. There have been many examples of this in the UK: the mixed-use facilities at Wembley and Old Trafford have become a <span class="v b2" data-word="blueprint">blueprint</span> for many other stadiums in the world.</p>
+
+        <p><strong class="section-letter">F</strong> The <span class="v c1" data-word="phenomenon">phenomenon</span> of stadiums as <span class="v b2" data-word="power stations">power stations</span> has <span class="v c1" data-word="arisen from">arisen from</span> the idea that energy problems can be <span class="v b2" data-word="overcome">overcome</span> by <span class="v b2" data-word="integrating">integrating</span> interconnected buildings by means of a smart grid, which is an electricity supply network that uses digital communications technology to <span class="v b2" data-word="detect">detect</span> and react to local changes in usage, without significant energy losses. Stadiums are <span class="v b2" data-word="ideal">ideal</span> for these purposes, because their <span class="v b2" data-word="canopies">canopies</span> have a large surface area for <span class="v b2" data-word="fitting photovoltaic panels">fitting photovoltaic panels</span> and rise high enough (more than 40 metres) to make use of micro wind turbines. Freiburg Mage Solar Stadium in Germany is the first of a new wave of stadiums as power plants, which also includes the Amsterdam Arena and the Kaohsiung Stadium. The latter, inaugurated in 2009, has 8,844 photovoltaic panels producing up to 1.14 GWh of electricity <span class="v b2" data-word="annually">annually</span>. This reduces the annual output of carbon dioxide by 660 tons and supplies up to 80 percent of the surrounding area when the stadium is not in use. This is <span class="v b2" data-word="proof">proof</span> that a stadium can serve its city, and have a decidedly positive impact <span class="v b2" data-word="in terms of">in terms of</span> reduction of CO₂ emissions.</p>
+
+        <p><strong class="section-letter">G</strong> Sporting arenas have always been central to the life and culture of cities. In every <span class="v b2" data-word="era">era</span>, the stadium has <span class="v b2" data-word="acquired">acquired</span> new value and uses: from <span class="v b2" data-word="military fortress">military fortress</span> to residential village, public space to theatre and most recently a field for experimentation in advanced engineering. The stadium of today now brings together multiple functions, thus helping cities to create a sustainable future.</p>
+
+        <table class="vocab-table" id="vocab-table-stadiums">
+            <thead><tr><th>📖 Word/Phrase</th><th>🔊 IPA (approx.)</th><th>🇻🇳 Meaning</th><th>🔁 Synonym(s)</th></tr></thead>
+            <tbody id="vocab-table-body-stadiums"></tbody>
+        </table>
+    </div>
+
+    <div class="quiz-section">
+        <div class="score-area">
+            <span><i class="fas fa-chart-line"></i> IELTS READING SCORE</span>
+            <span id="scoreDisplay">0 / 13</span>
+            <button class="reset-quiz" id="resetQuizBtn"><i class="fas fa-sync-alt"></i> Reset</button>
+        </div>
+        <div id="quiz-container">
+            <div class="quiz-card">
+                <div class="section-title">📌 Questions 14–17</div>
+                <div class="instruction-box">
+                    Reading Passage 2 has seven sections, <strong>A–G</strong>.<br>
+                    Which section contains the following information?<br>
+                    Write the correct letter, <strong>A–G</strong>, in boxes <strong>14–17</strong> on your answer sheet.<br>
+                    <strong>NB</strong> You may use any letter more than once.
+                </div>
+                <table class="matching-table">
+                    <thead><tr><th>Question</th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th></tr></thead>
+                    <tbody>
+                        <tr><td><strong>14.</strong> a mention of negative attitudes towards stadium building projects</td>
+                            <td class="radio-cell"><input type="radio" name="q14" value="A"></td><td class="radio-cell"><input type="radio" name="q14" value="B"></td><td class="radio-cell"><input type="radio" name="q14" value="C"></td>
+                            <td class="radio-cell"><input type="radio" name="q14" value="D"></td><td class="radio-cell"><input type="radio" name="q14" value="E"></td><td class="radio-cell"><input type="radio" name="q14" value="F"></td><td class="radio-cell"><input type="radio" name="q14" value="G"></td>
+                        </tr>
+                        <tr><td colspan="8"><div id="exp-14" class="explanation-box"></div></td></tr>
+                        <tr><td><strong>15.</strong> figures demonstrating the environmental benefits of a certain stadium</td>
+                            <td class="radio-cell"><input type="radio" name="q15" value="A"></td><td class="radio-cell"><input type="radio" name="q15" value="B"></td><td class="radio-cell"><input type="radio" name="q15" value="C"></td>
+                            <td class="radio-cell"><input type="radio" name="q15" value="D"></td><td class="radio-cell"><input type="radio" name="q15" value="E"></td><td class="radio-cell"><input type="radio" name="q15" value="F"></td><td class="radio-cell"><input type="radio" name="q15" value="G"></td>
+                        </tr>
+                        <tr><td colspan="8"><div id="exp-15" class="explanation-box"></div></td></tr>
+                        <tr><td><strong>16.</strong> examples of the wide range of facilities available at some new stadiums</td>
+                            <td class="radio-cell"><input type="radio" name="q16" value="A"></td><td class="radio-cell"><input type="radio" name="q16" value="B"></td><td class="radio-cell"><input type="radio" name="q16" value="C"></td>
+                            <td class="radio-cell"><input type="radio" name="q16" value="D"></td><td class="radio-cell"><input type="radio" name="q16" value="E"></td><td class="radio-cell"><input type="radio" name="q16" value="F"></td><td class="radio-cell"><input type="radio" name="q16" value="G"></td>
+                        </tr>
+                        <tr><td colspan="8"><div id="exp-16" class="explanation-box"></div></td></tr>
+                        <tr><td><strong>17.</strong> reference to the disadvantages of the stadiums built during a certain era</td>
+                            <td class="radio-cell"><input type="radio" name="q17" value="A"></td><td class="radio-cell"><input type="radio" name="q17" value="B"></td><td class="radio-cell"><input type="radio" name="q17" value="C"></td>
+                            <td class="radio-cell"><input type="radio" name="q17" value="D"></td><td class="radio-cell"><input type="radio" name="q17" value="E"></td><td class="radio-cell"><input type="radio" name="q17" value="F"></td><td class="radio-cell"><input type="radio" name="q17" value="G"></td>
+                        </tr>
+                        <tr><td colspan="8"><div id="exp-17" class="explanation-box"></div></td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="quiz-card">
+                <div class="section-title">📝 Questions 18–22</div>
+                <div class="instruction-box">Complete the summary below. Choose <strong>ONE WORD ONLY</strong> from the passage for each answer.<br>Write your answers in boxes <strong>18–22</strong> on your answer sheet.</div>
+                <div class="summary-heading">🏛️ Roman amphitheatres</div>
+                <div style="font-size:0.73rem; line-height:1.55;">
+                    The Roman stadiums of Europe have proved very versatile. The amphitheatre of Arles, for example, was converted first into a 
+                    <span class="summary-input"><input type="text" id="inp-18" placeholder="18"></span> , then into a residential area and finally into an arena where spectators could watch 
+                    <span class="summary-input"><input type="text" id="inp-19" placeholder="19"></span>. 
+                    Meanwhile, the arena in Verona, one of the oldest Roman amphitheatres, is famous today as a venue where 
+                    <span class="summary-input"><input type="text" id="inp-20" placeholder="20"></span> is performed. 
+                    The site of Lucca's amphitheatre has also been used for many purposes over the centuries, including the storage of 
+                    <span class="summary-input"><input type="text" id="inp-21" placeholder="21"></span>. 
+                    It is now a market square with 
+                    <span class="summary-input"><input type="text" id="inp-22" placeholder="22"></span> and homes incorporated into the remains of the Roman amphitheatre.
+                </div>
+                <div id="exp-summary" class="explanation-box"></div>
+            </div>
+
+            <div class="quiz-card">
+                <div class="section-title">⚠️ Questions 23 & 24</div>
+                <div class="instruction-box">Choose <strong>TWO</strong> letters, <strong>A–E</strong>.<br>Write the correct letters in boxes <strong>23</strong> and <strong>24</strong> on your answer sheet.<br>When comparing twentieth-century stadiums to ancient amphitheatres in Section D, which <strong>TWO</strong> negative features does the writer mention?</div>
+                <div class="multi-group" id="group23">
+                    <div class="multi-option"><input type="checkbox" id="chk23_A" value="A"> <label for="chk23_A"><strong>A</strong> — They are less imaginatively designed.</label></div>
+                    <div class="multi-option"><input type="checkbox" id="chk23_B" value="B"> <label for="chk23_B"><strong>B</strong> — They are less spacious.</label></div>
+                    <div class="multi-option"><input type="checkbox" id="chk23_C" value="C"> <label for="chk23_C"><strong>C</strong> — They are in less convenient locations.</label></div>
+                    <div class="multi-option"><input type="checkbox" id="chk23_D" value="D"> <label for="chk23_D"><strong>D</strong> — They are less versatile.</label></div>
+                    <div class="multi-option"><input type="checkbox" id="chk23_E" value="E"> <label for="chk23_E"><strong>E</strong> — They are made of less durable materials.</label></div>
+                </div>
+                <div id="exp-23-24" class="explanation-box"></div>
+            </div>
+
+            <div class="quiz-card">
+                <div class="section-title">⚡ Questions 25 & 26</div>
+                <div class="instruction-box">Choose <strong>TWO</strong> letters, <strong>A–E</strong>.<br>Write the correct letters in boxes <strong>25</strong> and <strong>26</strong> on your answer sheet.<br>Which <strong>TWO</strong> advantages of modern stadium design does the writer mention?</div>
+                <div class="multi-group" id="group25">
+                    <div class="multi-option"><input type="checkbox" id="chk25_A" value="A"> <label for="chk25_A"><strong>A</strong> — offering improved amenities for the enjoyment of sports events</label></div>
+                    <div class="multi-option"><input type="checkbox" id="chk25_B" value="B"> <label for="chk25_B"><strong>B</strong> — bringing community life back into the city environment</label></div>
+                    <div class="multi-option"><input type="checkbox" id="chk25_C" value="C"> <label for="chk25_C"><strong>C</strong> — facilitating research into solar and wind energy solutions</label></div>
+                    <div class="multi-option"><input type="checkbox" id="chk25_D" value="D"> <label for="chk25_D"><strong>D</strong> — enabling local residents to reduce their consumption of electricity</label></div>
+                    <div class="multi-option"><input type="checkbox" id="chk25_E" value="E"> <label for="chk25_E"><strong>E</strong> — providing a suitable site for the installation of renewable power generators</label></div>
+                </div>
+                <div id="exp-25-26" class="explanation-box"></div>
+            </div>
+            <button id="submitBtn" class="btn-submit">✅ Check Answers & Show Explanations</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // ===================== VOCABULARY DATA (including all newly added terms) =====================
+    const vocabStadiums = [
+        { w: "vast", lvl: "b2", en: "Very large in size or extent", vn: "Rộng lớn, mênh mông", syn: "immense, enormous", ipa: "/vɑːst/" },
+        { w: "construction", lvl: "b2", en: "The process of building something", vn: "Sự xây dựng", syn: "building, erection", ipa: "/kənˈstrʌkʃən/" },
+        { w: "medieval", lvl: "b2", en: "Relating to the Middle Ages", vn: "Thời trung cổ", syn: "middle-age, gothic", ipa: "/ˌmediˈiːvəl/" },
+        { w: "cathedrals", lvl: "b1", en: "Large Christian churches", vn: "Nhà thờ lớn", syn: "churches, basilicas", ipa: "/kəˈθiːdrəlz/" },
+        { w: "dominate", lvl: "b2", en: "To have control or a commanding position", vn: "Chi phối, thống trị", syn: "prevail, oversee", ipa: "/ˈdɒmɪneɪt/" },
+        { w: "regard", lvl: "b2", en: "To consider or think of", vn: "Xem như, coi như", syn: "consider, view", ipa: "/rɪˈɡɑːd/" },
+        { w: "scepticism", lvl: "c1", en: "Doubt or disbelief", vn: "Sự hoài nghi", syn: "doubt, distrust", ipa: "/ˈskeptɪsɪzəm/" },
+        { w: "soar", lvl: "b2", en: "To increase rapidly", vn: "Tăng vọt", syn: "surge, rocket", ipa: "/sɔːr/" },
+        { w: "capacity", lvl: "b2", en: "Maximum amount something can contain", vn: "Sức chứa", syn: "volume, limit", ipa: "/kəˈpæsəti/" },
+        { w: "spectator", lvl: "b2", en: "Person who watches an event", vn: "Khán giả", syn: "viewer, onlooker", ipa: "/spekˈteɪtər/" },
+        { w: "versatile", lvl: "b2", en: "Able to adapt to many functions", vn: "Đa năng", syn: "adaptable, flexible", ipa: "/ˈvɜːsətaɪl/" },
+        { w: "venue", lvl: "b2", en: "Place where an event happens", vn: "Địa điểm", syn: "location, site", ipa: "/ˈvenjuː/" },
+        { w: "imposing", lvl: "c1", en: "Impressive in appearance", vn: "Gây ấn tượng mạnh", syn: "grand, striking", ipa: "/ɪmˈpəʊzɪŋ/" },
+        { w: "reinforce", lvl: "b2", en: "To strengthen or support", vn: "Củng cố", syn: "strengthen, bolster", ipa: "/ˌriːɪnˈfɔːs/" },
+        { w: "phenomenon", lvl: "c1", en: "Observable fact or event", vn: "Hiện tượng", syn: "occurrence, event", ipa: "/fɪˈnɒmɪnən/" },
+        { w: "adapt to", lvl: "b2", en: "To adjust to new conditions", vn: "Thích nghi với", syn: "adjust to, accommodate", ipa: "/əˈdæpt tuː/" },
+        { w: "mono-functional", lvl: "c1", en: "Having only one function", vn: "Đơn chức năng", syn: "single-purpose, specialized", ipa: "/ˈmɒnəʊ ˈfʌŋkʃənəl/" },
+        { w: "emblematic", lvl: "c1", en: "Symbolic, representative", vn: "Biểu tượng", syn: "symbolic, representative", ipa: "/ˌembləˈmætɪk/" },
+        { w: "amphitheatre", lvl: "b2", en: "Circular or oval open-air venue", vn: "Nhà hát vòng tròn", syn: "arena, coliseum", ipa: "/ˈæmfɪθiːətər/" },
+        { w: "fortress", lvl: "b2", en: "Military stronghold", vn: "Pháo đài", syn: "stronghold, citadel", ipa: "/ˈfɔːtrəs/" },
+        { w: "towers", lvl: "b1", en: "Tall structures rising above a building", vn: "Tháp", syn: "spires, turrets", ipa: "/ˈtaʊəz/" },
+        { w: "transformed", lvl: "b2", en: "Changed completely in form", vn: "Biến đổi", syn: "converted, reshaped", ipa: "/trænsˈfɔːmd/" },
+        { w: "converted", lvl: "b2", en: "Changed into a different form", vn: "Chuyển đổi", syn: "adapted, modified", ipa: "/kənˈvɜːtɪd/" },
+        { w: "arena", lvl: "b2", en: "Place for sports or entertainment", vn: "Đấu trường", syn: "stadium, coliseum", ipa: "/əˈriːnə/" },
+        { w: "staging", lvl: "b2", en: "Organizing and presenting", vn: "Tổ chức, dàn dựng", syn: "arranging, mounting", ipa: "/ˈsteɪdʒɪŋ/" },
+        { w: "bullfights", lvl: "b2", en: "Traditional spectacle of fighting bulls", vn: "Trận đấu bò tót", syn: "tauromachy", ipa: "/ˈbʊlfaɪts/" },
+        { w: "spectacles", lvl: "b2", en: "Public shows or displays", vn: "Cảnh tượng, cuộc trình diễn", syn: "shows, displays", ipa: "/ˈspektəkəlz/" },
+        { w: "endured", lvl: "b2", en: "Lasted through time", vn: "Chịu đựng, tồn tại", syn: "survived, persisted", ipa: "/ɪnˈdjʊəd/" },
+        { w: "prime sites", lvl: "b2", en: "Excellent locations", vn: "Địa điểm tuyệt vời", syn: "top locations, premier spots", ipa: "/praɪm saɪts/" },
+        { w: "outstanding", lvl: "b2", en: "Exceptionally good", vn: "Xuất sắc", syn: "excellent, remarkable", ipa: "/aʊtˈstændɪŋ/" },
+        { w: "acoustics", lvl: "b2", en: "Quality of sound in a space", vn: "Âm thanh học", syn: "sound quality", ipa: "/əˈkuːstɪks/" },
+        { w: "absorbed", lvl: "b2", en: "Taken in or integrated", vn: "Hấp thụ, hòa nhập", syn: "assimilated, incorporated", ipa: "/əbˈzɔːbd/" },
+        { w: "fabric", lvl: "b2", en: "The structure or framework", vn: "Kết cấu", syn: "framework, structure", ipa: "/ˈfæbrɪk/" },
+        { w: "evolved", lvl: "b2", en: "Developed gradually", vn: "Tiến hóa, phát triển", syn: "developed, progressed", ipa: "/iˈvɒlvd/" },
+        { w: "a salt depot", lvl: "b2", en: "Storage place for salt", vn: "Kho muối", syn: "salt warehouse", ipa: "/ə sɔːlt ˈdepəʊ/" },
+        { w: "ruins", lvl: "b2", en: "Remains of destroyed buildings", vn: "Tàn tích", syn: "remains, debris", ipa: "/ˈruːɪnz/" },
+        { w: "embedded", lvl: "c1", en: "Firmly fixed within", vn: "Gắn chặt, nhúng", syn: "ingrained, inserted", ipa: "/ɪmˈbedɪd/" },
+        { w: "residences", lvl: "b2", en: "Houses or homes", vn: "Nhà ở, dinh thự", syn: "dwellings, houses", ipa: "/ˈrezɪdənsɪz/" },
+        { w: "public square", lvl: "b1", en: "Open area in a city", vn: "Quảng trường", syn: "plaza, town square", ipa: "/ˈpʌblɪk skweər/" },
+        { w: "intended", lvl: "b2", en: "Designed or meant for a purpose", vn: "Dự định", syn: "planned, designed", ipa: "/ɪnˈtendɪd/" },
+        { w: "flexibility", lvl: "b2", en: "Ability to adapt", vn: "Tính linh hoạt", syn: "adaptability, pliability", ipa: "/ˌfleksəˈbɪləti/" },
+        { w: "steel", lvl: "b1", en: "Strong metal alloy", vn: "Thép", syn: "metal, iron alloy", ipa: "/stiːl/" },
+        { w: "reinforced concrete", lvl: "b2", en: "Concrete with steel bars for strength", vn: "Bê tông cốt thép", syn: "ferroconcrete", ipa: "/ˌriːɪnˈfɔːst ˈkɒŋkriːt/" },
+        { w: "situated in", lvl: "b2", en: "Located in", vn: "Nằm ở", syn: "located in, placed in", ipa: "/ˈsɪtʃueɪtɪd ɪn/" },
+        { w: "accessible to", lvl: "b2", en: "Easy to reach or enter", vn: "Có thể tiếp cận", syn: "reachable, available", ipa: "/əkˈsesəbəl tuː/" },
+        { w: "innovative", lvl: "c1", en: "Featuring new methods or ideas", vn: "Sáng tạo, đổi mới", syn: "groundbreaking, novel", ipa: "/ˈɪnəvətɪv/" },
+        { w: "architects", lvl: "b2", en: "Professionals who design buildings", vn: "Kiến trúc sư", syn: "designers, planners", ipa: "/ˈɑːkɪtekts/" },
+        { w: "strategy", lvl: "b2", en: "A plan of action to achieve a goal", vn: "Chiến lược", syn: "approach, plan", ipa: "/ˈstrætədʒi/" },
+        { w: "an urban hub", lvl: "b2", en: "A central point of activity in a city", vn: "Trung tâm đô thị", syn: "city centre, focal point", ipa: "/ən ˈɜːbən hʌb/" },
+        { w: "a power plant", lvl: "b2", en: "An industrial facility for generating electricity", vn: "Nhà máy điện", syn: "power station, generating plant", ipa: "/ə ˈpaʊə plɑːnt/" },
+        { w: "annual output", lvl: "b2", en: "Total amount produced in one year", vn: "Sản lượng hàng năm", syn: "yearly production, annual yield", ipa: "/ˈænjuəl ˈaʊtpʊt/" },
+        { w: "arisen from", lvl: "c1", en: "Emerged or originated from", vn: "Phát sinh từ, bắt nguồn từ", syn: "stemmed from, derived from", ipa: "/əˈrɪzən frɒm/" },
+        { w: "architecture", lvl: "b2", en: "The art and science of designing buildings", vn: "Kiến trúc", syn: "design, construction style", ipa: "/ˈɑːkɪtektʃər/" },
+        { w: "fallen into", lvl: "b2", en: "Began to be in a state or condition", vn: "Rơi vào tình trạng", syn: "lapsed into, got into", ipa: "/ˈfɔːlən ˈɪntuː/" },
+        { w: "reverting to", lvl: "b2", en: "Returning to a previous state or practice", vn: "Quay lại, trở lại", syn: "returning to, going back to", ipa: "/rɪˈvɜːtɪŋ tuː/" },
+        { w: "catering only to", lvl: "c1", en: "Serving exclusively the needs of", vn: "Chỉ phục vụ cho", syn: "restricted to, limited to", ipa: "/ˈkeɪtərɪŋ ˈəʊnli tuː/" },
+        { w: "blueprint", lvl: "b2", en: "A design plan or model", vn: "Bản thiết kế, kế hoạch", syn: "plan, prototype", ipa: "/ˈbluːprɪnt/" },
+        { w: "power stations", lvl: "b2", en: "Facilities generating electricity", vn: "Trạm điện, nhà máy điện", syn: "power plants, generating stations", ipa: "/ˈpaʊə ˈsteɪʃənz/" },
+        { w: "overcome", lvl: "b2", en: "Succeed in dealing with a problem", vn: "Vượt qua", syn: "conquer, surmount", ipa: "/ˌəʊvəˈkʌm/" },
+        { w: "integrating", lvl: "b2", en: "Combining into a whole", vn: "Tích hợp", syn: "unifying, merging", ipa: "/ˈɪntɪɡreɪtɪŋ/" },
+        { w: "inaugurated", lvl: "c1", en: "Formally opened or initiated", vn: "Khánh thành", syn: "launched, initiated", ipa: "/ɪˈnɔːɡjʊreɪtɪd/" },
+        { w: "era", lvl: "b2", en: "A long period of time", vn: "Kỷ nguyên", syn: "age, epoch", ipa: "/ˈɪərə/" },
+        { w: "acquired", lvl: "b2", en: "Gained or obtained", vn: "Đạt được, thu được", syn: "obtained, attained", ipa: "/əˈkwaɪəd/" },
+        { w: "military fortress", lvl: "b2", en: "A stronghold used by armed forces", vn: "Pháo đài quân sự", syn: "citadel, fortification", ipa: "/ˈmɪlɪtəri ˈfɔːtrəs/" },
+        // NEW ADDITIONS (detect, ideal, canopies, fitting photovoltaic panels, annually, proof, in terms of)
+        { w: "detect", lvl: "b2", en: "To discover or identify the presence of something", vn: "Phát hiện, nhận ra", syn: "spot, notice, sense", ipa: "/dɪˈtekt/" },
+        { w: "ideal", lvl: "b2", en: "Perfect or most suitable", vn: "Lý tưởng, hoàn hảo", syn: "perfect, optimal, model", ipa: "/aɪˈdiːəl/" },
+        { w: "canopies", lvl: "b2", en: "Roof-like covers or overhangs", vn: "Mái che, tán", syn: "awnings, covers, roofs", ipa: "/ˈkænəpiz/" },
+        { w: "fitting photovoltaic panels", lvl: "b2", en: "Installing solar panels that convert light into electricity", vn: "Lắp đặt tấm pin quang điện", syn: "installing solar panels", ipa: "/ˈfɪtɪŋ ˌfəʊtəʊvɒlˈteɪɪk ˈpænəlz/" },
+        { w: "annually", lvl: "b2", en: "Once a year; every year", vn: "Hàng năm", syn: "yearly, per annum", ipa: "/ˈænjuəli/" },
+        { w: "proof", lvl: "b2", en: "Evidence that demonstrates something is true", vn: "Bằng chứng", syn: "evidence, confirmation, validation", ipa: "/pruːf/" },
+        { w: "in terms of", lvl: "b2", en: "With respect to; regarding", vn: "Xét về mặt, về phương diện", syn: "regarding, concerning, with respect to", ipa: "/ɪn tɜːmz əv/" }
+    ];
+
+    const tbody = document.getElementById("vocab-table-body-stadiums");
+    vocabStadiums.forEach(item => {
+        let badge = `<span class="level-badge" style="background:var(--${item.lvl}-color);">${item.lvl.toUpperCase()}</span>`;
+        tbody.innerHTML += `<tr><td class="word-cell"><b style="color:var(--${item.lvl}-color)">${item.w}</b> ${badge}</td><td><i>${item.ipa}</i></td><td><b>${item.vn}</b></td><td>${item.syn}</td></tr>`;
+    });
+
+    // Tooltip logic (unchanged but supports new words)
+    let activeTooltip = null, hideTimeout = null;
+    function getTooltipContent(wordKey) {
+        let entry = vocabStadiums.find(v => v.w.toLowerCase() === wordKey.toLowerCase());
+        if (entry) {
+            return `<b>📌 ${entry.w} (${entry.lvl.toUpperCase()})</b><i>${entry.ipa}</i><br>🇬🇧 ${entry.en}<br>🇻🇳 ${entry.vn}<div class="synonym">🔁 Synonyms: ${entry.syn}</div>`;
+        }
+        return `<b>🔍 ${wordKey}</b><br>Academic term (see table)`;
+    }
+    function createTooltip(content, target) {
+        const rect = target.getBoundingClientRect();
+        const div = document.createElement('div');
+        div.className = 'dynamic-tooltip';
+        div.innerHTML = content;
+        document.body.appendChild(div);
+        const tr = div.getBoundingClientRect();
+        let top = rect.top - tr.height - 10, left = rect.left + rect.width/2 - tr.width/2;
+        if (top < 10) top = rect.bottom + 10;
+        if (left < 10) left = 10;
+        if (left + tr.width > window.innerWidth - 10) left = window.innerWidth - tr.width - 10;
+        div.style.top = `${top}px`; div.style.left = `${left}px`;
+        return div;
+    }
+    function showTooltip(e) {
+        const target = e.currentTarget;
+        const word = target.getAttribute('data-word');
+        if (!word) return;
+        const html = getTooltipContent(word);
+        if (hideTimeout) clearTimeout(hideTimeout);
+        if (activeTooltip) activeTooltip.remove();
+        activeTooltip = createTooltip(html, target);
+    }
+    function hideTooltip() {
+        if (hideTimeout) clearTimeout(hideTimeout);
+        hideTimeout = setTimeout(() => { if(activeTooltip){ activeTooltip.remove(); activeTooltip=null; } }, 150);
+    }
+    document.querySelectorAll('.v').forEach(el => {
+        el.addEventListener('mouseenter', showTooltip);
+        el.addEventListener('mouseleave', hideTooltip);
+        const word = el.getAttribute('data-word');
+        if(word) {
+            el.addEventListener('click', (e) => {
+                e.stopPropagation();
+                window.speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(word);
+                utterance.lang = 'en-GB';
+                window.speechSynthesis.speak(utterance);
+            });
+        }
+    });
+
+    // ========== QUIZ LOGIC (unchanged) ==========
+    const CORRECT = { q14: "A", q15: "F", q16: "E", q17: "D", q18: "fortress", q19: "bullfights", q20: "opera", q21: "salt", q22: "shops", mc23_24: ["C", "D"], mc25_26: ["B", "E"] };
+    let submitted = false;
+    function getRadioValue(name) { let r = document.querySelector(`input[name="${name}"]:checked`); return r ? r.value : ""; }
+    function collectAnswers() {
+        return {
+            q14: getRadioValue("q14"), q15: getRadioValue("q15"), q16: getRadioValue("q16"), q17: getRadioValue("q17"),
+            q18: document.getElementById("inp-18")?.value.trim().toLowerCase() || "",
+            q19: document.getElementById("inp-19")?.value.trim().toLowerCase() || "",
+            q20: document.getElementById("inp-20")?.value.trim().toLowerCase() || "",
+            q21: document.getElementById("inp-21")?.value.trim().toLowerCase() || "",
+            q22: document.getElementById("inp-22")?.value.trim().toLowerCase() || "",
+            mc23_24: Array.from(document.querySelectorAll('#group23 input[type="checkbox"]:checked')).map(cb => cb.value),
+            mc25_26: Array.from(document.querySelectorAll('#group25 input[type="checkbox"]:checked')).map(cb => cb.value)
+        };
+    }
+    function getExplanation(qNum, userAns, correctAns) {
+        const details = { 14:"Section A: 'stadiums are regarded with growing scepticism', 'construction costs soar', 'fallen into disuse' → negative attitudes.", 15:"Section F gives exact numbers: 8,844 panels, 1.14 GWh, 660 tons CO₂ reduction.", 16:"Section E lists hotels, retail, conference centres, restaurants, playgrounds → wide facilities.", 17:"Section D: 'flexibility lost', suburban locations, less accessible, more energy → disadvantages." };
+        let status = (userAns === correctAns) ? "✅ Correct" : "❌ Incorrect";
+        return `<strong>${status}</strong><br>Your: ${userAns || "—"} | Correct: ${correctAns}<br><br>📖 ${details[qNum]}`;
+    }
+    function evaluateQuiz() {
+        if (submitted) return;
+        const user = collectAnswers();
+        let totalScore = 0;
+        for (let i = 14; i <= 17; i++) { let q=`q${i}`, u=user[q], c=CORRECT[q]; if(u===c) totalScore++; document.getElementById(`exp-${i}`).innerHTML = getExplanation(i, u, c); document.getElementById(`exp-${i}`).classList.add("show"); }
+        let summaryCorrect=0, summaryHtml="";
+        for(let i=18;i<=22;i++){ let correctWord=CORRECT[`q${i}`], userWord=user[`q${i}`]; let ok=(userWord===correctWord); if(ok) summaryCorrect++; summaryHtml+=`<p><strong>${i}.</strong> Your: "${userWord||'blank'}" → ${ok?'✓ Correct':'✗ Wrong (correct: '+correctWord+')'}</p>`; }
+        totalScore += summaryCorrect;
+        document.getElementById("exp-summary").innerHTML = `<strong>📋 Summary (18–22)</strong><br>${summaryHtml}<div class="word-detail">💡 Arles: fortress → bullfights; Verona: opera; Lucca: salt depot → shops.</div>`;
+        document.getElementById("exp-summary").classList.add("show");
+        let sel23 = user.mc23_24, cor23 = CORRECT.mc23_24, score23 = sel23.filter(l=>cor23.includes(l)).length;
+        totalScore += score23;
+        document.getElementById("exp-23-24").innerHTML = `<strong>Score: ${score23}/2</strong><br>Your: ${sel23.length?sel23.join(', '):'none'} | Correct: C, D<br>📖 Section D: less convenient locations (C) and less versatile (D).`;
+        document.getElementById("exp-23-24").classList.add("show");
+        let sel25 = user.mc25_26, cor25 = CORRECT.mc25_26, score25 = sel25.filter(l=>cor25.includes(l)).length;
+        totalScore += score25;
+        document.getElementById("exp-25-26").innerHTML = `<strong>Score: ${score25}/2</strong><br>Your: ${sel25.length?sel25.join(', '):'none'} | Correct: B, E<br>📖 Section E (community life) + Section F (renewable power generators).`;
+        document.getElementById("exp-25-26").classList.add("show");
+        document.getElementById("scoreDisplay").innerText = `${totalScore} / 13`;
+        document.querySelectorAll('input[type="radio"], input[type="text"], input[type="checkbox"], .btn-submit').forEach(el => { if(el.id !== "resetQuizBtn") el.disabled = true; });
+        submitted = true;
+    }
+    function setupCheckboxLimit(groupId, max) {
+        let group = document.getElementById(groupId); if(!group) return;
+        let cbs = group.querySelectorAll('input[type="checkbox"]');
+        let update = () => { let checked = Array.from(cbs).filter(cb=>cb.checked).length; let span = group.parentNode.querySelector('.selection-counter'); if(!span){ span=document.createElement('div'); span.className='selection-counter'; group.parentNode.appendChild(span); } span.innerText = `✓ ${checked} of ${max} selected`; span.style.color = (checked===max)? "#2c9c6e":"#c97e00"; };
+        cbs.forEach(cb => cb.addEventListener('change', (e) => { let curr = Array.from(cbs).filter(c=>c.checked).length; if(e.target.checked && curr > max){ e.target.checked=false; alert(`Select only ${max} options.`); } update(); }));
+        update();
+    }
+    function resetQuiz() {
+        submitted=false;
+        for(let i=14;i<=17;i++){ document.querySelectorAll(`input[name="q${i}"]`).forEach(r=>r.checked=false); document.getElementById(`exp-${i}`)?.classList.remove("show"); }
+        for(let i=18;i<=22;i++){ let inp=document.getElementById(`inp-${i}`); if(inp) inp.value=""; }
+        document.getElementById("exp-summary")?.classList.remove("show");
+        document.querySelectorAll('#group23 input, #group25 input').forEach(cb=>cb.checked=false);
+        document.getElementById("exp-23-24")?.classList.remove("show");
+        document.getElementById("exp-25-26")?.classList.remove("show");
+        document.querySelectorAll('input, .btn-submit').forEach(el=>{ if(el.id!=="resetQuizBtn") el.disabled=false; });
+        document.getElementById("scoreDisplay").innerText = "0 / 13";
+        setupCheckboxLimit('group23',2); setupCheckboxLimit('group25',2);
+    }
+    setupCheckboxLimit('group23',2); setupCheckboxLimit('group25',2);
+    document.getElementById("submitBtn")?.addEventListener("click", evaluateQuiz);
+    document.getElementById("resetQuizBtn")?.addEventListener("click", resetQuiz);
+</script>
+</body>
+</html>
